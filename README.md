@@ -1,5 +1,9 @@
 # Nod: approve and reply on Telegram from your Even G2
 
+![Even G2 glasses (photo: Even Realities)](docs/g2.jpg)
+
+*The hardware: Even Realities G2. Product photo © Even Realities, used to show what Nod runs on.*
+
 Your bots and AI agents ask you things all day on Telegram: approve this spend, deploy this build, confirm this booking. Nod puts those questions on your G2 with the bot's own buttons, so you answer with one tap. The same goes for the people who are waiting on you: Claude has three replies ready, or you hold the touchpad, say what you mean and confirm.
 
 Built for **Heads Up: Even Realities Hackathon** (DoraHacks, 23-29 Nov 2026).
@@ -7,7 +11,7 @@ Tracks: **01 Messaging & News** (Telegram) and **04 AI Assistants & Work** (Clau
 
 ## Demo video
 
-[docs/nod-demo.mp4](docs/nod-demo.mp4) (1:35, Even Hub simulator). Approvals and replies run on a real Telegram account in our own "Nod demo" group. The channel digest scene uses the built-in demo account. The voice reply is a recorded clip fed through the G2 mic path, because the build machine has no microphone.
+[docs/nod-demo.mp4](docs/nod-demo.mp4) (1:35, Even Hub simulator). Approvals and replies run on a real Telegram account in our own "Nod demo" group. The channel digest reads real public Telegram channels, read-only. The voice reply is a recorded clip fed through the G2 mic path, because the build machine has no microphone.
 
 ## What it does on the glasses
 
@@ -18,7 +22,7 @@ Tracks: **01 Messaging & News** (Telegram) and **04 AI Assistants & Work** (Clau
 | Chat | What they said since your last message, plus 3 reply drafts from Claude | Tap a draft, or hold to speak |
 | Voice | "Listening..." | Release. Whisper transcribes, Claude cleans up the dictation, keeping your words and language |
 | Confirm | The exact text that will be sent | Send / Say it again / Cancel. Nothing is ever sent without this tap |
-| Digest | 5 lines on what your channels posted since you last looked | Tap to go back |
+| Digest | 4 short lines on what your channels posted since you last looked | Tap to go back |
 
 Double-tap goes back (and exits from home). Tap-and-hold opens the glasses menu with Refresh and Channel digest.
 
@@ -49,7 +53,7 @@ cd app && npm install && npm run build
 cd ../server && npm install && npm run demo
 
 # 2b. Or on your own Telegram: get an api_id/api_hash at my.telegram.org, put them in server/.env
-#     (TG_API_ID=..., TG_API_HASH=..., optional NOD_CHATS=@anna,@sam  NOD_CHANNELS=@somechannel  NOD_TOKEN=<pairing code>  NOD_SILENT=1 for sends without a notification)
+#     (TG_API_ID=..., TG_API_HASH=..., optional NOD_CHATS=@anna,@sam  NOD_CHANNELS=@somechannel (public channels work without joining)  NOD_TOKEN=<pairing code>  NOD_SILENT=1 for sends without a notification)
 npm run login     # scan the QR in Telegram > Settings > Devices > Link Desktop Device
 npm start         # http://localhost:8787
 

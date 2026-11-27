@@ -5,13 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Nod</title>
     <style>
-      html, body { margin: 0; background: #232323; color: #e5e5e5; font: 14px/1.4 -apple-system, system-ui, sans-serif; }
-      #app { padding: 20px; max-width: 520px; margin: auto; }
-      h1 { margin: 0; font-size: 22px; } .sub { color: #9a9a9a; margin: 4px 0 16px; }
-      .glass { background: #000; color: #4cff7a; border-radius: 10px; padding: 12px; font: 13px/1.35 ui-monospace, Menlo, monospace; }
+      /* Flovr style: tokens from flovr.co.uk */
+      :root { --bg: #070a14; --card: #111827; --line: #00d4c838; --teal: #00d4c8; --blue: #4b73ff; --violet: #8b5cf6; --text: #e8ecf4; --dim: #9aa3b8; }
+      html, body { margin: 0; min-height: 100%; color: var(--text); font: 15px/1.5 "Inter Variable", Inter, -apple-system, system-ui, sans-serif;
+        background: radial-gradient(60% 40% at 15% 0%, #00d4c822, transparent 70%), radial-gradient(50% 40% at 100% 20%, #4b73ff1f, transparent 70%), radial-gradient(50% 40% at 50% 100%, #8b5cf61a, transparent 70%), var(--bg); background-attachment: fixed; }
+      #app { padding: 24px 20px; max-width: 520px; margin: auto; }
+      h1 { margin: 0; font: 700 28px/1.1 "Manrope Variable", Manrope, "Inter Variable", system-ui, sans-serif; letter-spacing: -0.02em;
+        background: linear-gradient(100deg, #e8ecf4, #9fe9e4 55%, #86a6ea); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .sub { color: var(--dim); margin: 6px 0 18px; }
+      .glass { background: #000; color: #4cff7a; border: 1px solid var(--line); border-radius: 16px; padding: 14px; font: 13px/1.35 ui-monospace, Menlo, monospace; box-shadow: 0 0 40px #00d4c814; }
       .glass pre { margin: 0 0 8px; white-space: pre-wrap; } .glass ol { margin: 0; padding-left: 20px; }
-      details { margin-top: 16px; } label { display: block; margin: 8px 0; } input { width: 100%; padding: 6px; background: #111; color: #eee; border: 1px solid #444; border-radius: 6px; }
-      button { margin-top: 8px; padding: 8px 14px; border-radius: 8px; border: 0; background: #4cff7a; color: #000; font-weight: 600; }
+      details { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; }
+      summary { cursor: pointer; font-weight: 600; }
+      label { display: block; margin: 10px 0; color: var(--dim); }
+      input { box-sizing: border-box; width: 100%; padding: 10px 12px; margin-top: 4px; background: #0b1120; color: var(--text); border: 1px solid #ffffff1a; border-radius: 10px; }
+      input:focus { outline: none; border-color: var(--teal); }
+      button { margin-top: 10px; padding: 10px 18px; border-radius: 999px; border: 0; background: var(--teal); color: #041014; font-weight: 700; cursor: pointer; }
     </style>
   </head>
   <body>

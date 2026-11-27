@@ -129,6 +129,18 @@ export async function createTelegramProvider(cfg: TelegramConfig): Promise<Provi
         const ms = await client.getMessages(d.entity, { limit: 10 })
         for (const m of ms) if (m.message && m.date >= since) out.push({ channel: d.title ?? 'Channel', text: m.message.slice(0, 600), date: m.date })
       }
+      // Picked public channels by @username are read even when this account hasn't joined them.
+      const seen = new Set(out.map(p => p.channel))
+      for (const name of channelPick) {
+        if (/^-?\d+$/.test(name)) continue
+        try {
+          const ent: any = await client.getEntity(name)
+          const title = ent.title ?? name
+          if (seen.has(title)) continue
+          const ms = await client.getMessages(ent, { limit: 10 })
+          for (const m of ms) if (m.message && m.date >= since) out.push({ channel: title, text: m.message.slice(0, 600), date: m.date })
+        } catch { /* unknown or private channel: skip */ }
+      }
       return out.sort((a, b) => b.date - a.date).slice(0, 30)
     },
   }
