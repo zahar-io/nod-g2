@@ -11,7 +11,7 @@ Tracks: **01 Messaging & News** (Telegram) and **04 AI Assistants & Work** (Clau
 
 ## Demo video
 
-[docs/nod-demo.mp4](docs/nod-demo.mp4) (1:35, Even Hub simulator). Approvals and replies run on a real Telegram account in our own "Nod demo" group. The channel digest reads real public Telegram channels, read-only. The voice reply is a recorded clip fed through the G2 mic path, because the build machine has no microphone.
+[docs/nod-demo.mp4](docs/nod-demo.mp4) (1:35, Even Hub simulator). Approvals and replies run on a real Telegram account in our own "Nod demo" group. The channel digest scene in this cut uses the built-in demo account (the digest itself also reads real public channels, read-only). The voice reply is a recorded clip fed through the G2 mic path, because the build machine has no microphone.
 
 ## What it does on the glasses
 
