@@ -11,7 +11,7 @@ Tracks: **01 Messaging & News** (Telegram) and **04 AI Assistants & Work** (Clau
 
 ## Demo video
 
-[docs/nod-demo.mp4](docs/nod-demo.mp4) (1:35, Even Hub simulator). Approvals and replies run on a real Telegram account in our own "Nod demo" group. The channel digest scene in this cut uses the built-in demo account (the digest itself also reads real public channels, read-only). The voice reply is a recorded clip fed through the G2 mic path, because the build machine has no microphone.
+[docs/nod-demo.mp4](docs/nod-demo.mp4) (1:36, Even Hub simulator). Approvals and replies run on a real Telegram account in our own "Nod demo" group. The channel digest reads real public Telegram channels, read-only. The voice reply is a recorded clip fed through the G2 mic path, because the build machine has no microphone.
 
 ## What it does on the glasses
 
@@ -53,7 +53,7 @@ cd app && npm install && npm run build
 cd ../server && npm install && npm run demo
 
 # 2b. Or on your own Telegram: get an api_id/api_hash at my.telegram.org, put them in server/.env
-#     (TG_API_ID=..., TG_API_HASH=..., optional NOD_CHATS=@anna,@sam  NOD_CHANNELS=@somechannel (public channels work without joining)  NOD_TOKEN=<pairing code>  NOD_SILENT=1 for sends without a notification)
+#     (TG_API_ID=..., TG_API_HASH=..., optional NOD_CHATS=@anna,@sam  NOD_CHANNELS=@somechannel (public channels work without joining)  NOD_TOKEN=<pairing code>  NOD_SILENT=1 for sends without a notification, NOD_DIGEST_HOURS=12 for the first digest window)
 npm run login     # scan the QR in Telegram > Settings > Devices > Link Desktop Device
 npm start         # http://localhost:8787
 

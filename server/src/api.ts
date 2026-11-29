@@ -48,7 +48,7 @@ async function body(req: IncomingMessage): Promise<Buffer> {
 
 export function createApi(d: ApiDeps) {
   const log = d.log ?? (() => {})
-  let lastDigest = Math.floor(Date.now() / 1000) - 12 * 3600
+  let lastDigest = Math.floor(Date.now() / 1000) - Number(process.env.NOD_DIGEST_HOURS ?? 12) * 3600
 
   const routes: Record<string, (req: IncomingMessage, url: URL) => Promise<unknown>> = {
     'GET /api/health': async () => ({ ok: true, provider: d.provider.name }),
